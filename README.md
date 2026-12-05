@@ -6,14 +6,14 @@ Live build (this repo, GitHub Pages): https://ahmedmohamed33313.github.io/domino
 
 ## What is in here
 
-The site files at the repo root are the production build (`index.html`, `index-*.js`, `index-*.css`, icons, manifest, service worker). They are generated, not hand-written. The source lives in `app/` once pushed; until then the source is the local project this build came from.
+The site files at the repo root are the production build (`index.html`, `index-*.js`, `index-*.css`, icons, manifest, service worker). They are generated, not hand-written. The React source is in `app/`.
 
 Features:
 
 - Two rule sets: Egyptian (block game, no scoring) and All Fives (fives scoring, 2 or 4 players, teams in 4-player)
 - Bot opponent with easy and normal difficulty
 - Online: create a room with a 5-character code, join by code, quick match, lobby with seats, reconnect, forfeit
-- Voice chat in online rooms (WebRTC), with mic mute
+- Voice chat in online rooms (WebRTC), with mic mute. This published demo ships without TURN, so the mic button is disabled and labelled; see below.
 - Emoji reactions during a game
 - 5 table themes, 4 tile palettes, light mode
 - Arabic and English, full RTL support
@@ -46,7 +46,7 @@ Two safe options:
 
 Fallback when TURN is not configured: the app uses public STUN servers only. Online play and the bot keep working; voice will connect on most home networks and can fail on mobile carrier networks. The lobby shows whether a relay is configured.
 
-The published build in this repo is STUN-only on purpose: no TURN key is in it.
+The published build in this repo is STUN-only on purpose: no TURN key is in it, and the lobby shows the mic as unavailable rather than pretending it works. The public free relay (Open Relay Project) was tested and returned no relay candidate, so it is not wired in.
 
 ## Build and deploy
 
